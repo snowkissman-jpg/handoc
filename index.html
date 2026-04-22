@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAI | 스마트 증상 분석 챗봇</title>
+    <meta name="description" content="Gemini 3 Flash API를 사용한 지능형 건강 진단 챗봇">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- 로그인 오버레이 -->
+        <div id="auth-overlay" class="overlay">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i data-lucide="activity"></i>
+                    <h2>MediAI 시작하기</h2>
+                </div>
+                
+                <!-- 로그인 폼 -->
+                <form id="login-form" class="auth-form">
+                    <input type="email" id="login-email" placeholder="이메일" required>
+                    <input type="password" id="login-password" placeholder="비밀번호" required>
+                    <button type="submit" class="btn-primary">로그인</button>
+                    <p class="toggle-text">계정이 없으신가요? <a href="#" id="show-signup">회원가입</a></p>
+                </form>
+
+                <!-- 회원가입 폼 (기본 숨김) -->
+                <form id="signup-form" class="auth-form hidden">
+                    <input type="email" id="signup-email" placeholder="이메일" required>
+                    <input type="password" id="signup-password" placeholder="비밀번호 (6자 이상)" required>
+                    <button type="submit" class="btn-primary">회원가입</button>
+                    <p class="toggle-text">이미 계정이 있으신가요? <a href="#" id="show-login">로그인</a></p>
+                </form>
+                
+                <div id="auth-error" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- 사이드바 / 설정 -->
+        <aside id="settings" class="hidden">
+            <div class="sidebar-header">
+                <i data-lucide="activity"></i>
+                <h1>MediAI</h1>
+            </div>
+            <div class="api-config">
+                <label for="api-key">Gemini API Key</label>
+                <div class="input-group">
+                    <input type="password" id="api-key" placeholder="키를 입력하세요">
+                    <button id="save-key-btn"><i data-lucide="save"></i></button>
+                </div>
+                <p class="helper-text">API 키는 브라우저에 안전하게 저장됩니다.</p>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-info">
+                    <i data-lucide="user"></i>
+                    <span id="user-email-display">user@example.com</span>
+                </div>
+                <button id="logout-btn"><i data-lucide="log-out"></i> 로그아웃</button>
+            </div>
+
+            <div class="disclaimer-mini">
+                <p>⚠️ 이 챗봇은 의학적 진단을 대체할 수 없습니다. 응급 상황 시 즉시 119에 연락하세요.</p>
+            </div>
+        </aside>
+
+        <!-- 메인 채팅 영역 -->
+        <main id="chat-container" class="hidden">
+            <header>
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span>Gemini 3 Flash 분석 엔진 가동 중</span>
+                </div>
+            </header>
+
+            <div id="chat-window">
+                <div class="message ai">
+                    <div class="avatar"><i data-lucide="bot"></i></div>
+                    <div class="text">안녕하세요! MediAI입니다. 현재 느끼고 계신 증상을 자유롭게 입력해 주세요.</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="증상을 입력하세요..." rows="1"></textarea>
+                    <button id="send-btn"><i data-lucide="send"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module" src="firebase-auth.js"></script>
+    <script type="module" src="app.js"></script>
+    <script>
+        // 초기 아이콘 로드 (동적 추가 시에는 app.js 등에서 호출)
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+</html>
